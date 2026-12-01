@@ -53,7 +53,7 @@ export default function AdminSignupPage() {
 
 	if (success) {
 		return (
-			<div className="flex min-h-screen items-center justify-center bg-[#0A0A0A] p-4">
+			<div className="admin-auth flex min-h-screen items-center justify-center bg-[#0A0A0A] p-4">
 				<div className="w-full max-w-sm text-center border border-white/10 bg-white/5 p-8">
 					<div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center border border-emerald-500/20 bg-emerald-500/5">
 						<CheckCircle2 className="h-6 w-6 text-emerald-500" />
@@ -84,7 +84,7 @@ export default function AdminSignupPage() {
 	}
 
 	return (
-		<div className="flex min-h-screen items-center justify-center bg-[#0A0A0A] p-4">
+		<div className="admin-auth flex min-h-screen items-center justify-center bg-[#0A0A0A] p-4">
 			<div className="w-full max-w-sm">
 				{/* Logo mark */}
 				<div className="mb-10 text-center">

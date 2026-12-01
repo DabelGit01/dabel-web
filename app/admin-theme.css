@@ -48,13 +48,13 @@
 	background-color: rgb(255 255 255 / 0.03);
 }
 /* "black" primary buttons become light-on-dark */
-.dark .admin-scope [class~="bg-[#0A0A0A]"]:not(.admin-sidebar),
+.dark .admin-scope [class~="bg-[#0A0A0A]"]:not(.admin-sidebar):not(.admin-auth),
 .dark .admin-scope [class~="bg-black"],
 .dark .admin-scope [class~="bg-[#001a3d]"] {
 	background-color: #eef0fa;
 	color: #11142b;
 }
-.dark .admin-scope [class~="bg-[#0A0A0A]"]:not(.admin-sidebar) svg,
+.dark .admin-scope [class~="bg-[#0A0A0A]"]:not(.admin-sidebar):not(.admin-auth) svg,
 .dark .admin-scope [class~="bg-black"] svg {
 	color: inherit;
 }
@@ -72,6 +72,9 @@
 }
 .dark .admin-scope [class~="hover:bg-white"]:hover {
 	background-color: var(--surface-2);
+}
+.dark .admin-scope .admin-auth [class~="hover:bg-white"]:hover {
+	background-color: #ffffff;
 }
 .dark .admin-scope [class~="hover:bg-black"]:hover {
 	background-color: #ffffff;
