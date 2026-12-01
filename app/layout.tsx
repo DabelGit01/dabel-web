@@ -49,6 +49,14 @@ export async function generateMetadata(): Promise<Metadata> {
 		title: { default: seo.siteTitle, template: `%s | ${seo.titleSuffix}` },
 		description: seo.description,
 		keywords,
+		icons: {
+			icon: [
+				{ url: "/assets/favicon.ico" },
+				{ url: "/assets/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+				{ url: "/assets/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+			],
+			apple: [{ url: "/assets/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+		},
 		openGraph: {
 			type: "website",
 			siteName: SITE.name,
@@ -75,25 +83,19 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 			className={`${display.variable} ${body.variable} ${code.variable}`}
 			suppressHydrationWarning
 		>
-			<head>
+			<body suppressHydrationWarning>
 				{/* biome-ignore lint/security/noDangerouslySetInnerHtml: static pre-paint flag */}
 				<script dangerouslySetInnerHTML={{ __html: introScript }} />
-				<script
-					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD
-					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-				/>
-				<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
-				<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
-				<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png" />
-				<link rel="manifest" href="assets/site.webmanifest" />
-			</head>
-			<body>
 				<ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
 					{children}
 					<Toaster position="top-right" richColors />
 					<Analytics />
 				</ThemeProvider>
+				<script
+					type="application/ld+json"
+					// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD
+					dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+				/>
 			</body>
 		</html>
 	);
